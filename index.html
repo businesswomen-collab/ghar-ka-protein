@@ -211,7 +211,7 @@ footer { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction:
     <ul class="tips">
       <li>Keep one action per clip. AI breaks when one shot does too much.</li>
       <li>Show hands, not faces. Faces drift between clips.</li>
-      <li>Name the real vessels: steel kadai, iron tawa, katori. It makes the clip look Indian and homemade.</li>
+      <li>Ask for small home vessels and one portion: small kadhai, tawa, katori, home gas stove. Otherwise AI makes restaurant-size woks and flames.</li>
       <li>Ask for steam, crumbs and a little mess. Spotless food looks fake.</li>
       <li>Keep the same kitchen line in every prompt so the shots match.</li>
       <li>Mix in one real phone clip of you cooking. It builds trust fast.</li>
@@ -240,7 +240,7 @@ footer { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction:
 </div>
 
 <script>
-const STYLE = "Vertical 9:16 video, 8 seconds. Photorealistic, looks shot on a phone in a real Indian home kitchen: white tiled wall, wooden counter, natural window light, shallow depth of field, slight handheld movement. Only hands visible, no faces. No text, no captions, no logos.";
+const STYLE = "Vertical 9:16 video, 8 seconds. Photorealistic, looks shot on a phone in an ordinary middle-class Indian home kitchen: domestic two-burner gas stove with a small flame, small everyday cookware sized for one family, granite counter, steel spice dabba and jars in the background, warm daylight from a window, shallow depth of field, slight handheld movement. Small home portion for 1 to 2 people. Not a restaurant: no commercial burner, no big wok, no huge kadhai. Only hands visible, no faces. No text, no captions, no logos.";
 
 const TAGS = {
   gym: { label: "Gym protein", hash: "#highproteinvegetarian #proteinsnacks #indianfitness #gymfood #vegetarianprotein" },
@@ -254,7 +254,7 @@ const R = [
     ing: ["50g soya chunks", "1 tbsp cornflour", "1 onion, cubed", "1 capsicum, cubed", "1 tsp ginger-garlic paste", "1 tbsp soy sauce, 1 tsp chilli sauce", "1 tsp oil, spring onion"],
     steps: ["Boil soya 5 min, then squeeze out all the water.", "Toss with cornflour; air-fry or pan-roast till crisp.", "Stir-fry onion, capsicum and ginger-garlic on high heat for 2 min.", "Add sauces and soya, toss 1 min, top with spring onion."],
     shots: [
-      ["Hook", "Extreme close-up of crispy golden soya chunks tossed in a black iron wok with glossy red chilli sauce, steam rising, high gas flame under the wok. Sound: loud sizzle and wok clang."],
+      ["Hook", "Close-up of crispy golden soya chunks being tossed with glossy red chilli sauce in a small non-stick kadhai on a home gas stove, one portion, steam rising, small blue flame. Sound: sizzle and spatula tap."],
       ["Process", "Top-down shot of hands squeezing boiled soya chunks over a steel bowl, water dripping, then dropping them into a bowl of white cornflour. Sound: quiet kitchen ambience."],
       ["Final dish", "Slow push-in on a white plate of chilli soya with capsicum and onion, chopped spring onion on top, steam rising, a fork lifting one piece toward the camera. Sound: soft sizzle."]
     ],
