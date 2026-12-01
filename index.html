@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="High-protein vegetarian snacks made at home, with AI reel prompts for free tools.">
+<title>Ghar Ka Protein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column; recipes as an expandable list (recipe left, reel plan right) */
+:root {
+  --bg: #F5F7F1;
+  --surface: #FFFFFF;
+  --ink: #1B2920;
+  --muted: #5A6A60;
+  --line: #DCE3D8;
+  --accent: #E3A41C;        /* turmeric */
+  --accent-ink: #855600;
+  --green: #2E5C44;         /* curry leaf */
+  --tint-gym: #E3EFE7;  --tint-gym-ink: #24513A;
+  --tint-desi: #FBEFD2; --tint-desi-ink: #7A4F00;
+  --tint-kids: #F8E3E6; --tint-kids-ink: #8A2E3D;
+  --code-bg: #EEF2EB;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111914; --surface: #18221C; --ink: #E7EDE7; --muted: #98A99E; --line: #2A372F;
+    --accent: #F0B53A; --accent-ink: #F0B53A; --green: #86BFA0;
+    --tint-gym: #1E3428; --tint-gym-ink: #A7D8BC;
+    --tint-desi: #3A2D10; --tint-desi-ink: #F3CB73;
+    --tint-kids: #3A1F25; --tint-kids-ink: #F2AAB6;
+    --code-bg: #0F1612;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111914; --surface: #18221C; --ink: #E7EDE7; --muted: #98A99E; --line: #2A372F;
+  --accent: #F0B53A; --accent-ink: #F0B53A; --green: #86BFA0;
+  --tint-gym: #1E3428; --tint-gym-ink: #A7D8BC;
+  --tint-desi: #3A2D10; --tint-desi-ink: #F3CB73;
+  --tint-kids: #3A1F25; --tint-kids-ink: #F2AAB6;
+  --code-bg: #0F1612;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+.wrap > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 1.75rem; font-weight: 800; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--green); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; }
+.muted { color: var(--muted); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Hero */
+.hero { padding-top: 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+.hero h1 { font-size: clamp(3rem, 9vw, 5.6rem); font-weight: 800; line-height: 0.92; }
+.hero h1 span { color: var(--accent); }
+.hero .lede { margin-top: 18px; font-size: 1.15rem; max-width: 34ch; color: var(--muted); }
+.budget { background: var(--tint-desi); color: var(--tint-desi-ink); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+.budget .big { font-family: var(--display); font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.budget small { font-size: 0.85rem; opacity: 0.9; }
+
+/* Tools */
+.section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.section-head p { max-width: 62ch; color: var(--muted); }
+.tools { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.table-scroll { overflow-x: auto; }
+.tools th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
+.tools td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tools td:first-child { font-weight: 700; white-space: nowrap; }
+.pill { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.best { background: var(--tint-gym); color: var(--tint-gym-ink); }
+.pill.ok { background: var(--tint-desi); color: var(--tint-desi-ink); }
+.pill.no { background: var(--tint-kids); color: var(--tint-kids-ink); }
+.note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+
+/* Steps */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; flex-direction: column; gap: 6px; }
+.steps li::before { content: counter(s); font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--accent); line-height: 1; }
+.steps li p { font-size: 0.95rem; color: var(--muted); }
+.tips { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; padding: 0; list-style: none; font-size: 0.95rem; }
+.tips li { padding-left: 18px; position: relative; }
+.tips li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.chip { font: inherit; font-size: 0.9rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Recipe list */
+.recipes { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.recipe { border-bottom: 1px solid var(--line); }
+.recipe summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto 24px; gap: 16px; align-items: center; padding: 18px 4px; }
+.recipe summary::-webkit-details-marker { display: none; }
+.recipe summary:hover h3 { color: var(--green); }
+.recipe .hook { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+.recipe .protein { text-align: right; }
+.recipe .protein b { font-family: var(--mono); font-size: 1.25rem; font-weight: 500; color: var(--ink); }
+.recipe .protein span { display: block; font-size: 0.75rem; color: var(--muted); }
+.chev { width: 24px; height: 24px; color: var(--muted); transition: transform .2s; }
+.recipe[open] .chev { transform: rotate(180deg); }
+.tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.tag.gym { background: var(--tint-gym); color: var(--tint-gym-ink); }
+.tag.desi { background: var(--tint-desi); color: var(--tint-desi-ink); }
+.tag.kids { background: var(--tint-kids); color: var(--tint-kids-ink); }
+
+.body { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 36px; padding: 4px 4px 32px; }
+.body h4 { font-family: var(--body); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 8px; }
+.meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+.meta b { color: var(--ink); font-weight: 700; }
+.body ul, .body ol { margin: 0 0 18px; padding-left: 20px; font-size: 0.95rem; display: flex; flex-direction: column; gap: 4px; }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.shots { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.shot-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.shot-top strong { font-size: 0.85rem; }
+.shot p { font-family: var(--mono); font-size: 0.78rem; line-height: 1.55; color: var(--muted); background: var(--code-bg); padding: 10px 12px; border-radius: 8px; overflow-wrap: anywhere; }
+.copy { font: inherit; font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.copy:hover { border-color: var(--green); }
+.copy.done { background: var(--green); color: var(--bg); border-color: var(--green); }
+.caption { font-size: 0.95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.caption .tags { color: var(--green); font-size: 0.85rem; }
+
+footer { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 32px; gap: 24px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tips { grid-template-columns: 1fr; }
+  .body { grid-template-columns: 1fr; gap: 20px; }
+  .recipe summary { grid-template-columns: minmax(0, 1fr) auto 24px; }
+  .recipe summary .tag { display: none; }
+  .tools thead { display: none; }
+  .tools, .tools tbody, .tools tr, .tools td { display: block; }
+  .tools tr { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+  .tools td { border: 0; padding: 0; }
+  .tools td:nth-child(2), .tools td:nth-child(4) { flex-basis: 100%; }
+  .tools td:nth-child(2) { order: 3; }
+  .tools td:nth-child(4) { order: 4; color: var(--muted); font-size: 0.9rem; }
+}
+@media (max-width: 440px) { .steps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Home snacks · Reel kit</p>
+      <h1>Ghar Ka <span>Protein</span></h1>
+      <p class="lede">High-protein vegetarian snacks you can make at home, each with ready AI reel prompts for free tools.</p>
+    </div>
+    <div class="budget">
+      <span class="eyebrow" style="color:inherit">Free budget</span>
+      <span class="big num">~5 clips/day</span>
+      <span>Google Flow free plan, 8 seconds each. That makes 1 to 2 reels a day at no cost.</span>
+      <small>Reported limits, Dec 2026. Check the site.</small>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Free tools</p>
+      <h2>Where to make AI reels for free</h2>
+      <p>Google's Veo model is free inside Google Flow, not the Gemini app. Use Flow first and keep the others as backups when credits run out.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="tools">
+        <thead><tr><th>Tool</th><th>Free plan</th><th>Watermark</th><th>Use for</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://labs.google/flow" target="_blank" rel="noopener">Google Flow</a></td><td>About 50 credits a day, roughly 5 Veo clips. Free video can pause at busy hours.</td><td><span class="pill best">None visible</span></td><td>Main tool. Best realism, adds sound.</td></tr>
+          <tr><td><a href="https://vids.new" target="_blank" rel="noopener">Google Vids</a></td><td>About 6 AI clips a month on a personal account. Desktop only.</td><td><span class="pill best">None visible</span></td><td>Backup when Flow is busy.</td></tr>
+          <tr><td><a href="https://klingai.com" target="_blank" rel="noopener">Kling AI</a></td><td>Free daily credits, 720p.</td><td><span class="pill ok">Yes</span></td><td>Pouring, tossing, sizzling motion.</td></tr>
+          <tr><td><a href="https://dreamina.capcut.com" target="_blank" rel="noopener">Dreamina</a> / <a href="https://app.pixverse.ai" target="_blank" rel="noopener">PixVerse</a></td><td>Daily free credits, native 9:16.</td><td><span class="pill ok">Varies</span></td><td>Extra clips on busy days.</td></tr>
+          <tr><td>Gemini app</td><td>Video now needs a paid Google AI plan. Free promos were time-limited.</td><td>–</td><td><span class="pill no">Skip</span></td></tr>
+          <tr><td>Instagram Edits / CapCut</td><td>Free editing apps.</td><td><span class="pill best">None</span></td><td>Join the clips, add text, voice and music.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Free limits change often, and these numbers come from third-party reports. Instagram asks you to add its AI label to realistic AI video. Turn it on when you post.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Workflow</p>
+      <h2>How one reel is made</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Pick a snack</h3><p>Open a recipe below. Each has 3 shot prompts: hook, process, final dish.</p></li>
+      <li><h3>Generate clips</h3><p>Paste one prompt into Flow per clip. Make 2 versions and keep the one where the food looks real.</p></li>
+      <li><h3>Edit</h3><p>Join the 3 clips in Edits or CapCut. Put the hook text on the first 2 seconds and add a voiceover or trending audio.</p></li>
+      <li><h3>Post</h3><p>Paste the caption and hashtags, then turn on the AI label.</p></li>
+    </ol>
+    <ul class="tips">
+      <li>Keep one action per clip. AI breaks when one shot does too much.</li>
+      <li>Show hands, not faces. Faces drift between clips.</li>
+      <li>Name the real vessels: steel kadai, iron tawa, katori. It makes the clip look Indian and homemade.</li>
+      <li>Ask for steam, crumbs and a little mess. Spotless food looks fake.</li>
+      <li>Keep the same kitchen line in every prompt so the shots match.</li>
+      <li>Mix in one real phone clip of you cooking. It builds trust fast.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Recipes</p>
+      <h2>9 snacks to start the page</h2>
+      <p>Protein is an estimate per serving from standard ingredient values. Tap a snack to see the recipe and its reel plan.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter recipes">
+      <button class="chip" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" id="f-gym" data-f="gym" aria-pressed="false">Gym protein</button>
+      <button class="chip" id="f-desi" data-f="desi" aria-pressed="false">Desi classics</button>
+      <button class="chip" id="f-kids" data-f="kids" aria-pressed="false">Kids &amp; family</button>
+    </div>
+    <div class="recipes" id="recipes"></div>
+  </section>
+
+  <footer>
+    <p>Ghar Ka Protein is a working name. Rename the page whenever you like.</p>
+    <p>Protein values are approximate. People with allergies (peanuts, dairy) should swap ingredients.</p>
+  </footer>
+</div>
+
+<script>
+const STYLE = "Vertical 9:16 video, 8 seconds. Photorealistic, looks shot on a phone in a real Indian home kitchen: white tiled wall, wooden counter, natural window light, shallow depth of field, slight handheld movement. Only hands visible, no faces. No text, no captions, no logos.";
+
+const TAGS = {
+  gym: { label: "Gym protein", hash: "#highproteinvegetarian #proteinsnacks #indianfitness #gymfood #vegetarianprotein" },
+  desi: { label: "Desi classic", hash: "#desisnacks #indianvegetarian #healthysnacks #proteinsnacks #easyrecipes" },
+  kids: { label: "Kids & family", hash: "#kidssnacks #tiffinideas #lunchboxideas #healthykids #indianmoms" }
+};
+
+const R = [
+  { id: "soya", tag: "gym", name: "Chilli Soya Chunks", protein: "26g", serves: "1 plate", time: "15 min",
+    hook: "26g protein for under ₹30. Better than chilli chicken?",
+    ing: ["50g soya chunks", "1 tbsp cornflour", "1 onion, cubed", "1 capsicum, cubed", "1 tsp ginger-garlic paste", "1 tbsp soy sauce, 1 tsp chilli sauce", "1 tsp oil, spring onion"],
+    steps: ["Boil soya 5 min, then squeeze out all the water.", "Toss with cornflour; air-fry or pan-roast till crisp.", "Stir-fry onion, capsicum and ginger-garlic on high heat for 2 min.", "Add sauces and soya, toss 1 min, top with spring onion."],
+    shots: [
+      ["Hook", "Extreme close-up of crispy golden soya chunks tossed in a black iron wok with glossy red chilli sauce, steam rising, high gas flame under the wok. Sound: loud sizzle and wok clang."],
+      ["Process", "Top-down shot of hands squeezing boiled soya chunks over a steel bowl, water dripping, then dropping them into a bowl of white cornflour. Sound: quiet kitchen ambience."],
+      ["Final dish", "Slow push-in on a white plate of chilli soya with capsicum and onion, chopped spring onion on top, steam rising, a fork lifting one piece toward the camera. Sound: soft sizzle."]
+    ],
+    caption: "Chilli Soya, 26g protein a plate. Boil, squeeze, crisp, toss. Ready in 15 minutes. Save it for your next chilli-chicken craving." },
+
+  { id: "curd", tag: "gym", name: "Hung Curd Power Bowl", protein: "22g", serves: "1 bowl", time: "5 min + overnight",
+    hook: "Skip the costly Greek yogurt. Make it at home.",
+    ing: ["400g thick curd (gives ~200g hung curd)", "1 tbsp peanut butter", "2 tbsp roasted oats", "1 banana, sliced", "1 tsp honey, pinch of cinnamon", "A few almonds"],
+    steps: ["Hang the curd in a muslin cloth in the fridge overnight.", "Whisk with honey and cinnamon till smooth.", "Top with banana, oats and almonds.", "Drizzle peanut butter over the top."],
+    shots: [
+      ["Hook", "Close-up of thick white hung curd scooped out of a muslin cloth with a steel spoon, creamy texture holding its shape. Sound: soft spoon scrape."],
+      ["Process", "Top-down shot of a ceramic bowl of whipped curd as hands place banana slices, roasted oats and almonds in neat rows. Sound: quiet morning ambience."],
+      ["Final dish", "Slow-motion close-up of peanut butter drizzling in ribbons over the bowl, soft morning window light, a spoon dipping in. Sound: gentle ambience."]
+    ],
+    caption: "Desi Greek yogurt bowl, about 22g protein. Hang curd overnight, whisk, top, done. Breakfast or post-workout." },
+
+  { id: "sattu", tag: "gym", name: "Chilled Sattu Shake", protein: "17g", serves: "1 glass", time: "3 min",
+    hook: "Desi protein shake. No whey, no powder tub.",
+    ing: ["4 tbsp sattu (roasted chana flour)", "250 ml cold milk (water for fewer calories)", "1 tbsp jaggery powder or 2 dates", "Pinch of elaichi powder", "3 ice cubes"],
+    steps: ["Add everything to a blender.", "Blend 30 seconds till frothy.", "Pour into a tall glass and dust with elaichi."],
+    shots: [
+      ["Hook", "Close-up of golden sattu flour spooned into a steel blender jar as cold milk pours in. Sound: milk pouring."],
+      ["Process", "Steel blender jar spinning, frothy beige shake swirling inside, condensation on the jar. Sound: blender whirr."],
+      ["Final dish", "Frothy sattu shake poured into a tall glass with ice, a pinch of cardamom falling on the foam, afternoon sunlight on the counter. Sound: ice clinking."]
+    ],
+    caption: "Sattu shake, about 17g protein with milk. Bihar's original protein drink. 3 minutes, one blender." },
+
+  { id: "tikka", tag: "desi", name: "Air-Fryer Paneer Tikka Bites", protein: "23g", serves: "2", time: "20 min",
+    hook: "Restaurant paneer tikka in an air fryer. 23g protein.",
+    ing: ["200g paneer, cubed", "100g hung curd", "1 tsp Kashmiri chilli, ½ tsp garam masala", "1 tsp kasuri methi, 1 tsp ginger-garlic paste", "1 tsp mustard oil, salt", "Onion and capsicum cubes", "Lemon, chaat masala"],
+    steps: ["Mix curd, spices and oil into a thick marinade.", "Coat paneer and veg; rest 10 min.", "Skewer and air-fry at 180°C for 10–12 min, or roast on a tawa.", "Finish with lemon and chaat masala."],
+    shots: [
+      ["Hook", "Air fryer basket pulled open, charred paneer tikka skewers with onion and capsicum, smoke curling up, close-up. Sound: fan hum and sizzle."],
+      ["Process", "Close-up of paneer cubes tossed in thick orange tandoori marinade in a steel bowl, spices visible. Sound: soft mixing."],
+      ["Final dish", "Lemon squeezed over paneer tikka on a steel plate with mint chutney in a katori, chaat masala sprinkled, slow push-in. Sound: light sizzle."]
+    ],
+    caption: "Paneer tikka without a tandoor. Marinate 10 min, air-fry 12. About 23g protein a serving." },
+
+  { id: "chilla", tag: "desi", name: "Paneer-Stuffed Moong Chilla", protein: "21g", serves: "2 (4 chillas)", time: "20 min + 4 hr soak",
+    hook: "The breakfast that beats eggs on protein.",
+    ing: ["100g yellow moong dal, soaked 4 hours", "1 green chilli, 1 inch ginger", "100g paneer, grated", "Chopped onion and coriander", "Salt, pinch of ajwain", "A little oil"],
+    steps: ["Grind soaked dal with chilli, ginger and salt to a smooth batter.", "Spread thin on a hot tawa and drizzle oil.", "Sprinkle paneer, onion and coriander.", "Fold when the edges crisp. Serve with green chutney."],
+    shots: [
+      ["Hook", "Folded golden chilla on a steel plate torn open to show melting paneer filling, steam rising, green chutney in a small katori. Sound: soft crunch."],
+      ["Process", "Ladle spreading pale yellow moong batter in a circle on a hot iron tawa, edges starting to crisp. Sound: sizzle."],
+      ["Final dish", "Grated paneer, onion and coriander scattered over the chilla on the tawa, then a steel spatula folds it in half. Sound: sizzle and spatula tap."]
+    ],
+    caption: "Moong chilla stuffed with paneer, about 21g protein for two chillas. No eggs needed." },
+
+  { id: "mix", tag: "desi", name: "Masala Chana-Makhana Mix", protein: "10g", serves: "3 cups", time: "10 min",
+    hook: "Your 4 pm namkeen, but with 10g protein.",
+    ing: ["100g roasted chana", "30g makhana", "30g peanuts", "1 tsp ghee, a few curry leaves", "½ tsp chaat masala, ½ tsp Kashmiri chilli", "Pinch of black salt"],
+    steps: ["Heat ghee and crackle the curry leaves.", "Roast peanuts 2 min, then makhana 4 min on low till crunchy.", "Add chana and spices; toss off the heat.", "Cool fully and store in an airtight jar up to a week."],
+    shots: [
+      ["Hook", "Close-up of curry leaves crackling in ghee in a small steel kadai, then peanuts dropped in. Sound: crackle and pop."],
+      ["Process", "Makhana tossed in the kadai with spices, red chilli dust coating them, wooden spatula stirring. Sound: dry rustle."],
+      ["Final dish", "Top-down shot of a glass jar being filled with the masala chana-makhana mix, lid screwed on, a cup of chai beside it. Sound: crunchy pour."]
+    ],
+    caption: "Swap the packet namkeen. Chana, makhana and peanuts roasted in ghee: about 10g protein a cup. Makes a week's jar." },
+
+  { id: "minis", tag: "kids", name: "Veggie Besan Mini Pancakes", protein: "5g", serves: "per 2 minis (makes 10)", time: "15 min",
+    hook: "3 veggies hidden in one snack kids finish.",
+    ing: ["1 cup besan", "¼ cup curd", "Grated carrot, chopped capsicum, sweet corn", "Pinch of turmeric, salt", "Water as needed", "A little ghee"],
+    steps: ["Whisk besan, curd and water into a thick batter.", "Fold in the veggies.", "Drop spoonfuls on a hot tawa or appe pan.", "Cook 2 min a side till golden. Serve with ketchup or curd dip."],
+    shots: [
+      ["Hook", "Mini golden pancakes flipped in a hot appe pan one after another, sizzling, close-up. Sound: sizzle."],
+      ["Process", "Colourful batter with grated carrot, corn and capsicum folded with a spoon in a steel bowl. Sound: soft mixing."],
+      ["Final dish", "Mini pancakes stacked on a bright kids' plate with a small cup of ketchup, a small hand reaching in from the edge of the frame. Sound: light kitchen ambience."]
+    ],
+    caption: "Besan veggie minis: carrot, corn and capsicum in every bite. Tiffin-ready in 15 minutes." },
+
+  { id: "laddoo", tag: "kids", name: "Peanut-Date Energy Laddoos", protein: "3g", serves: "per laddoo (makes 12)", time: "15 min",
+    hook: "Chocolate laddoos with no added sugar.",
+    ing: ["100g roasted peanuts", "12 soft seedless dates", "50g roasted oats", "1 tbsp cocoa powder", "1 tsp ghee", "Desiccated coconut for rolling"],
+    steps: ["Pulse peanuts and oats till coarse.", "Add dates, cocoa and ghee; grind to a sticky dough.", "Roll into 12 balls and coat in coconut.", "Keeps 10 days in the fridge."],
+    shots: [
+      ["Hook", "One chocolate-brown laddoo broken in half to show the nutty texture, coconut flakes falling, close-up. Sound: soft crack."],
+      ["Process", "Top-down shot of peanuts, dates and oats dropped into a steel mixer jar, then the jar spinning. Sound: mixer grind."],
+      ["Final dish", "Hands rolling laddoos in white coconut, then arranging them in a round steel dabba. Sound: quiet ambience."]
+    ],
+    caption: "Peanut, date and cocoa laddoos. No added sugar, sweetened with dates. Kids think it's dessert." },
+
+  { id: "roll", tag: "kids", name: "Peanut Butter Banana Roll-Ups", protein: "11g", serves: "1 roll", time: "5 min",
+    hook: "Leftover roti to tiffin in 5 minutes.",
+    ing: ["1 whole-wheat roti", "2 tbsp peanut butter", "1 small banana", "Pinch of cinnamon", "1 tsp chia or flax seeds (optional)"],
+    steps: ["Spread peanut butter on the warm roti.", "Place the banana at one edge; sprinkle cinnamon and seeds.", "Roll tight and slice into pinwheels.", "Pack in the tiffin."],
+    shots: [
+      ["Hook", "Knife slicing a rolled roti into pinwheels showing peanut butter and banana spirals, close-up. Sound: soft knife cut."],
+      ["Process", "Butter knife spreading peanut butter over a warm whole-wheat roti on a wooden board, banana placed at the edge, roti rolled tight. Sound: quiet ambience."],
+      ["Final dish", "Pinwheels arranged in an open steel kids' tiffin box with apple slices, the lid clicking shut. Sound: lid click."]
+    ],
+    caption: "Roti + peanut butter + banana = about 11g protein and a happy tiffin. Takes 5 minutes." }
+];
+
+const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+function render() {
+  document.getElementById("recipes").innerHTML = R.map(r => {
+    const t = TAGS[r.tag];
+    const shots = r.shots.map(([label, text], i) => {
+      const full = text + " " + STYLE;
+      return `<div class="shot"><div class="shot-top"><strong>Clip ${i + 1} · ${label}</strong><button class="copy" data-copy="${esc(full)}">Copy prompt</button></div><p>${esc(full)}</p></div>`;
+    }).join("");
+    const cap = `${r.hook}\n\n${r.caption}\n\n${t.hash}`;
+    return `<details class="recipe" data-tag="${r.tag}" id="r-${r.id}">
+      <summary>
+        <div><h3>${esc(r.name)}</h3><p class="hook">${esc(r.hook)}</p></div>
+        <span class="tag ${r.tag}">${t.label}</span>
+        <div class="protein"><b>${r.protein}</b><span>protein</span></div>
+        ${chev}
+      </summary>
+      <div class="body">
+        <div>
+          <div class="meta"><span>Serves <b>${esc(r.serves)}</b></span><span>Time <b>${esc(r.time)}</b></span></div>
+          <h4>Ingredients</h4><ul>${r.ing.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          <h4>Method</h4><ol>${r.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+        </div>
+        <div>
+          <h4>Reel plan · 3 clips, about 24 seconds</h4>
+          <div class="shots">${shots}</div>
+          <h4>Caption</h4>
+          <div class="caption"><div><strong>${esc(r.hook)}</strong><br>${esc(r.caption)}</div><div class="tags">${t.hash}</div><div><button class="copy" data-copy="${esc(cap)}">Copy caption</button></div></div>
+        </div>
+      </div>
+    </details>`;
+  }).join("");
+}
+render();
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".copy");
+  if (b) {
+    const text = b.getAttribute("data-copy");
+    const ok = () => { const o = b.textContent; b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = o; b.classList.remove("done"); }, 1500); };
+    const fallback = () => { const p = b.closest(".shot, .caption").querySelector("p, div"); const sel = getSelection(); const rg = document.createRange(); rg.selectNodeContents(p); sel.removeAllRanges(); sel.addRange(rg); b.textContent = "Selected, press copy"; };
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (_) { fallback(); }
+    return;
+  }
+  const c = e.target.closest(".chip");
+  if (c) {
+    const f = c.dataset.f;
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    document.querySelectorAll(".recipe").forEach(d => { d.hidden = !(f === "all" || d.dataset.tag === f); });
+    try { localStorage.setItem("gkp-filter", f); } catch (_) {}
+  }
+});
+try { const f = localStorage.getItem("gkp-filter"); if (f && f !== "all") document.getElementById("f-" + f)?.click(); } catch (_) {}
+document.getElementById("r-soya").open = true;
+</script>
+</body>
+</html>
