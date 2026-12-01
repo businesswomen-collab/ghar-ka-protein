@@ -203,15 +203,15 @@ footer { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction:
       <h2>How one reel is made</h2>
     </div>
     <ol class="steps">
-      <li><h3>Pick a snack</h3><p>Open a recipe below. Each has 3 shot prompts: hook, process, final dish.</p></li>
+      <li><h3>Pick a snack</h3><p>Open a recipe below. Each has 3 shot prompts: prep, cook, final dish.</p></li>
       <li><h3>Generate clips</h3><p>Paste one prompt into Flow per clip. Make 2 versions and keep the one where the food looks real.</p></li>
-      <li><h3>Edit</h3><p>Join the 3 clips in Edits or CapCut. Put the hook text on the first 2 seconds and add a voiceover or trending audio.</p></li>
+      <li><h3>Edit</h3><p>Open on 2 seconds of the final dish, then prep, cook and the dish again. Add hook text and trending audio.</p></li>
       <li><h3>Post</h3><p>Paste the caption and hashtags, then turn on the AI label.</p></li>
     </ol>
     <ul class="tips">
       <li>Keep one action per clip. AI breaks when one shot does too much.</li>
       <li>Show hands, not faces. Faces drift between clips.</li>
-      <li>Ask for small home vessels and one portion: small kadhai, tawa, katori, home gas stove. Otherwise AI makes restaurant-size woks and flames.</li>
+      <li>Keep the same look in every clip: sunny window, plants behind, small table, one hand. The prompts already include it.</li>
       <li>Ask for steam, crumbs and a little mess. Spotless food looks fake.</li>
       <li>Keep the same kitchen line in every prompt so the shots match.</li>
       <li>Mix in one real phone clip of you cooking. It builds trust fast.</li>
@@ -240,7 +240,7 @@ footer { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction:
 </div>
 
 <script>
-const STYLE = "Vertical 9:16 video, 8 seconds. Photorealistic, looks shot on a phone in an ordinary middle-class Indian home kitchen: domestic two-burner gas stove with a small flame, small everyday cookware sized for one family, granite counter, steel spice dabba and jars in the background, warm daylight from a window, shallow depth of field, slight handheld movement. Small home portion for 1 to 2 people. Not a restaurant: no commercial burner, no big wok, no huge kadhai. Only hands visible, no faces. No text, no captions, no logos.";
+const STYLE = "Vertical 9:16 video, 8 seconds. Photorealistic home cooking video shot on a phone, in the style of a home food creator's video: a small dark wooden slatted table beside a sunny window, potted green plants behind, warm golden-hour sunlight with soft shadows, white and pastel ceramic bowls, a small single-burner stove on the table, everyday cookware sized for one family. Camera at a 45-degree angle from above, steady, shallow depth of field. Only one woman's hands visible, with thin gold rings; no faces. Small home portion. No restaurant equipment, no big wok, no text, no captions, no logos.";
 
 const TAGS = {
   gym: { label: "Gym protein", hash: "#highproteinvegetarian #proteinsnacks #indianfitness #gymfood #vegetarianprotein" },
@@ -254,9 +254,9 @@ const R = [
     ing: ["50g soya chunks", "1 tbsp cornflour", "1 onion, cubed", "1 capsicum, cubed", "1 tsp ginger-garlic paste", "1 tbsp soy sauce, 1 tsp chilli sauce", "1 tsp oil, spring onion"],
     steps: ["Boil soya 5 min, then squeeze out all the water.", "Toss with cornflour; air-fry or pan-roast till crisp.", "Stir-fry onion, capsicum and ginger-garlic on high heat for 2 min.", "Add sauces and soya, toss 1 min, top with spring onion."],
     shots: [
-      ["Hook", "Close-up of crispy golden soya chunks being tossed with glossy red chilli sauce in a small non-stick kadhai on a home gas stove, one portion, steam rising, small blue flame. Sound: sizzle and spatula tap."],
-      ["Process", "Top-down shot of hands squeezing boiled soya chunks over a steel bowl, water dripping, then dropping them into a bowl of white cornflour. Sound: quiet kitchen ambience."],
-      ["Final dish", "Slow push-in on a white plate of chilli soya with capsicum and onion, chopped spring onion on top, steam rising, a fork lifting one piece toward the camera. Sound: soft sizzle."]
+      ["Prep", "A hand squeezes boiled soya chunks over a white bowl, then drops them into a bowl of cornflour and tosses them with a mint-green spatula. Sound: soft kitchen ambience."],
+      ["Cook", "Crispy soya chunks, diced onion and capsicum tossed with glossy red chilli sauce in a small black pan on the single-burner stove, steam rising. Sound: gentle sizzle."],
+      ["Final dish", "Close-up of a white plate of chilli soya topped with spring onion in warm sunlight; a hand lifts one glossy piece with a fork toward the camera. Sound: soft ambience."]
     ],
     caption: "Chilli Soya, 26g protein a plate. Boil, squeeze, crisp, toss. Ready in 15 minutes. Save it for your next chilli-chicken craving." },
 
@@ -265,9 +265,9 @@ const R = [
     ing: ["400g thick curd (gives ~200g hung curd)", "1 tbsp peanut butter", "2 tbsp roasted oats", "1 banana, sliced", "1 tsp honey, pinch of cinnamon", "A few almonds"],
     steps: ["Hang the curd in a muslin cloth in the fridge overnight.", "Whisk with honey and cinnamon till smooth.", "Top with banana, oats and almonds.", "Drizzle peanut butter over the top."],
     shots: [
-      ["Hook", "Close-up of thick white hung curd scooped out of a muslin cloth with a steel spoon, creamy texture holding its shape. Sound: soft spoon scrape."],
-      ["Process", "Top-down shot of a ceramic bowl of whipped curd as hands place banana slices, roasted oats and almonds in neat rows. Sound: quiet morning ambience."],
-      ["Final dish", "Slow-motion close-up of peanut butter drizzling in ribbons over the bowl, soft morning window light, a spoon dipping in. Sound: gentle ambience."]
+      ["Prep", "A hand scoops thick hung curd from a muslin cloth into a pastel bowl, then drizzles honey and a pinch of cinnamon. Sound: soft spoon scrape."],
+      ["Cook", "Hands place banana slices, roasted oats and almonds on the whipped curd in neat rows. Sound: quiet morning ambience."],
+      ["Final dish", "Close-up of peanut butter drizzled in ribbons over the finished curd bowl in golden sunlight; a spoon dips in. Sound: soft ambience."]
     ],
     caption: "Desi Greek yogurt bowl, about 22g protein. Hang curd overnight, whisk, top, done. Breakfast or post-workout." },
 
@@ -276,9 +276,9 @@ const R = [
     ing: ["4 tbsp sattu (roasted chana flour)", "250 ml cold milk (water for fewer calories)", "1 tbsp jaggery powder or 2 dates", "Pinch of elaichi powder", "3 ice cubes"],
     steps: ["Add everything to a blender.", "Blend 30 seconds till frothy.", "Pour into a tall glass and dust with elaichi."],
     shots: [
-      ["Hook", "Close-up of golden sattu flour spooned into a steel blender jar as cold milk pours in. Sound: milk pouring."],
-      ["Process", "Steel blender jar spinning, frothy beige shake swirling inside, condensation on the jar. Sound: blender whirr."],
-      ["Final dish", "Frothy sattu shake poured into a tall glass with ice, a pinch of cardamom falling on the foam, afternoon sunlight on the counter. Sound: ice clinking."]
+      ["Prep", "A hand spoons golden sattu flour into a small steel blender jar, adds jaggery, then pours in cold milk. Sound: milk pouring."],
+      ["Cook", "The small steel blender jar spins on the table, frothy beige shake swirling inside, condensation on the steel. Sound: blender whirr."],
+      ["Final dish", "Frothy sattu shake poured into a tall glass with ice in warm window light, a pinch of cardamom dusted on the foam. Sound: ice clinking."]
     ],
     caption: "Sattu shake, about 17g protein with milk. Bihar's original protein drink. 3 minutes, one blender." },
 
@@ -287,9 +287,9 @@ const R = [
     ing: ["200g paneer, cubed", "100g hung curd", "1 tsp Kashmiri chilli, ½ tsp garam masala", "1 tsp kasuri methi, 1 tsp ginger-garlic paste", "1 tsp mustard oil, salt", "Onion and capsicum cubes", "Lemon, chaat masala"],
     steps: ["Mix curd, spices and oil into a thick marinade.", "Coat paneer and veg; rest 10 min.", "Skewer and air-fry at 180°C for 10–12 min, or roast on a tawa.", "Finish with lemon and chaat masala."],
     shots: [
-      ["Hook", "Air fryer basket pulled open, charred paneer tikka skewers with onion and capsicum, smoke curling up, close-up. Sound: fan hum and sizzle."],
-      ["Process", "Close-up of paneer cubes tossed in thick orange tandoori marinade in a steel bowl, spices visible. Sound: soft mixing."],
-      ["Final dish", "Lemon squeezed over paneer tikka on a steel plate with mint chutney in a katori, chaat masala sprinkled, slow push-in. Sound: light sizzle."]
+      ["Prep", "A hand adds red chilli powder and spices to thick curd in a white bowl, then stirs in paneer cubes with a spatula until coated in orange marinade. Sound: soft mixing."],
+      ["Cook", "Hands thread marinated paneer, onion and capsicum onto small skewers and place them in a small air fryer basket on the table. Sound: quiet ambience."],
+      ["Final dish", "A small air fryer basket opens to charred paneer tikka; the skewers rest on a white plate with mint chutney and a hand squeezes lemon over them. Sound: light sizzle."]
     ],
     caption: "Paneer tikka without a tandoor. Marinate 10 min, air-fry 12. About 23g protein a serving." },
 
@@ -298,9 +298,9 @@ const R = [
     ing: ["100g yellow moong dal, soaked 4 hours", "1 green chilli, 1 inch ginger", "100g paneer, grated", "Chopped onion and coriander", "Salt, pinch of ajwain", "A little oil"],
     steps: ["Grind soaked dal with chilli, ginger and salt to a smooth batter.", "Spread thin on a hot tawa and drizzle oil.", "Sprinkle paneer, onion and coriander.", "Fold when the edges crisp. Serve with green chutney."],
     shots: [
-      ["Hook", "Folded golden chilla on a steel plate torn open to show melting paneer filling, steam rising, green chutney in a small katori. Sound: soft crunch."],
-      ["Process", "Ladle spreading pale yellow moong batter in a circle on a hot iron tawa, edges starting to crisp. Sound: sizzle."],
-      ["Final dish", "Grated paneer, onion and coriander scattered over the chilla on the tawa, then a steel spatula folds it in half. Sound: sizzle and spatula tap."]
+      ["Prep", "A hand pours soaked yellow moong dal, a green chilli and ginger into a small mixer jar, then pours the smooth batter into a white bowl. Sound: mixer and pouring."],
+      ["Cook", "A ladle spreads pale yellow batter on a small iron tawa on the single-burner stove; grated paneer, onion and coriander are sprinkled on top. Sound: sizzle."],
+      ["Final dish", "A folded golden chilla on a white plate is torn open to show the paneer filling, green chutney in a small katori beside it, warm sunlight. Sound: soft crunch."]
     ],
     caption: "Moong chilla stuffed with paneer, about 21g protein for two chillas. No eggs needed." },
 
@@ -309,9 +309,9 @@ const R = [
     ing: ["100g roasted chana", "30g makhana", "30g peanuts", "1 tsp ghee, a few curry leaves", "½ tsp chaat masala, ½ tsp Kashmiri chilli", "Pinch of black salt"],
     steps: ["Heat ghee and crackle the curry leaves.", "Roast peanuts 2 min, then makhana 4 min on low till crunchy.", "Add chana and spices; toss off the heat.", "Cool fully and store in an airtight jar up to a week."],
     shots: [
-      ["Hook", "Close-up of curry leaves crackling in ghee in a small steel kadai, then peanuts dropped in. Sound: crackle and pop."],
-      ["Process", "Makhana tossed in the kadai with spices, red chilli dust coating them, wooden spatula stirring. Sound: dry rustle."],
-      ["Final dish", "Top-down shot of a glass jar being filled with the masala chana-makhana mix, lid screwed on, a cup of chai beside it. Sound: crunchy pour."]
+      ["Prep", "A hand adds ghee and curry leaves to a small steel kadhai on the single-burner stove, then peanuts and makhana. Sound: crackle and pop."],
+      ["Cook", "Makhana, peanuts and roasted chana tossed with red chilli powder and chaat masala using a wooden spatula in the small kadhai. Sound: dry rustle."],
+      ["Final dish", "A hand fills a glass jar with the masala chana-makhana mix and screws on the lid, a cup of chai beside it in golden light. Sound: crunchy pour."]
     ],
     caption: "Swap the packet namkeen. Chana, makhana and peanuts roasted in ghee: about 10g protein a cup. Makes a week's jar." },
 
@@ -320,9 +320,9 @@ const R = [
     ing: ["1 cup besan", "¼ cup curd", "Grated carrot, chopped capsicum, sweet corn", "Pinch of turmeric, salt", "Water as needed", "A little ghee"],
     steps: ["Whisk besan, curd and water into a thick batter.", "Fold in the veggies.", "Drop spoonfuls on a hot tawa or appe pan.", "Cook 2 min a side till golden. Serve with ketchup or curd dip."],
     shots: [
-      ["Hook", "Mini golden pancakes flipped in a hot appe pan one after another, sizzling, close-up. Sound: sizzle."],
-      ["Process", "Colourful batter with grated carrot, corn and capsicum folded with a spoon in a steel bowl. Sound: soft mixing."],
-      ["Final dish", "Mini pancakes stacked on a bright kids' plate with a small cup of ketchup, a small hand reaching in from the edge of the frame. Sound: light kitchen ambience."]
+      ["Prep", "A hand adds grated carrot, sweet corn and chopped capsicum to besan batter in a white bowl and folds it with a mint-green spatula. Sound: soft mixing."],
+      ["Cook", "Spoonfuls of batter dropped into a small appe pan on the single-burner stove, then flipped to show golden tops. Sound: sizzle."],
+      ["Final dish", "Mini pancakes on a pastel kids' plate with a small bowl of ketchup; a hand dips one in. Sound: light ambience."]
     ],
     caption: "Besan veggie minis: carrot, corn and capsicum in every bite. Tiffin-ready in 15 minutes." },
 
@@ -331,9 +331,9 @@ const R = [
     ing: ["100g roasted peanuts", "12 soft seedless dates", "50g roasted oats", "1 tbsp cocoa powder", "1 tsp ghee", "Desiccated coconut for rolling"],
     steps: ["Pulse peanuts and oats till coarse.", "Add dates, cocoa and ghee; grind to a sticky dough.", "Roll into 12 balls and coat in coconut.", "Keeps 10 days in the fridge."],
     shots: [
-      ["Hook", "One chocolate-brown laddoo broken in half to show the nutty texture, coconut flakes falling, close-up. Sound: soft crack."],
-      ["Process", "Top-down shot of peanuts, dates and oats dropped into a steel mixer jar, then the jar spinning. Sound: mixer grind."],
-      ["Final dish", "Hands rolling laddoos in white coconut, then arranging them in a round steel dabba. Sound: quiet ambience."]
+      ["Prep", "A hand drops roasted peanuts, oats, soft dates and cocoa powder into a small steel mixer jar, seen from above. Sound: ingredients dropping."],
+      ["Cook", "Hands roll the sticky chocolate-brown mixture into smooth balls and coat them in white desiccated coconut. Sound: quiet ambience."],
+      ["Final dish", "Laddoos arranged in a round steel dabba in warm sunlight; a hand breaks one in half to show the nutty texture. Sound: soft crack."]
     ],
     caption: "Peanut, date and cocoa laddoos. No added sugar, sweetened with dates. Kids think it's dessert." },
 
@@ -342,9 +342,9 @@ const R = [
     ing: ["1 whole-wheat roti", "2 tbsp peanut butter", "1 small banana", "Pinch of cinnamon", "1 tsp chia or flax seeds (optional)"],
     steps: ["Spread peanut butter on the warm roti.", "Place the banana at one edge; sprinkle cinnamon and seeds.", "Roll tight and slice into pinwheels.", "Pack in the tiffin."],
     shots: [
-      ["Hook", "Knife slicing a rolled roti into pinwheels showing peanut butter and banana spirals, close-up. Sound: soft knife cut."],
-      ["Process", "Butter knife spreading peanut butter over a warm whole-wheat roti on a wooden board, banana placed at the edge, roti rolled tight. Sound: quiet ambience."],
-      ["Final dish", "Pinwheels arranged in an open steel kids' tiffin box with apple slices, the lid clicking shut. Sound: lid click."]
+      ["Prep", "A butter knife spreads peanut butter over a warm whole-wheat roti on a wooden board; a hand places a banana at one edge and sprinkles cinnamon. Sound: quiet ambience."],
+      ["Cook", "Hands roll the roti tightly around the banana, then slice it into pinwheels with a knife. Sound: soft knife cut."],
+      ["Final dish", "Pinwheels packed into an open steel kids' tiffin box with apple slices, then the lid clicks shut, warm window light. Sound: lid click."]
     ],
     caption: "Roti + peanut butter + banana = about 11g protein and a happy tiffin. Takes 5 minutes." }
 ];
@@ -374,7 +374,7 @@ function render() {
           <h4>Method</h4><ol>${r.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
         </div>
         <div>
-          <h4>Reel plan · 3 clips, about 24 seconds</h4>
+          <h4>Reel plan · 3 clips, about 22 seconds</h4>
           <div class="shots">${shots}</div>
           <h4>Caption</h4>
           <div class="caption"><div><strong>${esc(r.hook)}</strong><br>${esc(r.caption)}</div><div class="tags">${t.hash}</div><div><button class="copy" data-copy="${esc(cap)}">Copy caption</button></div></div>
